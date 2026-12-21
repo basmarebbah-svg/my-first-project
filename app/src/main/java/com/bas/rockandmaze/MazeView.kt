@@ -46,6 +46,8 @@ class MazeView(context: Context) : View(context) {
     private val treasureRow = 4
     private val treasureCol = 3
 
+
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
 
@@ -83,20 +85,22 @@ class MazeView(context: Context) : View(context) {
                 }
 
 
-                // Player - Adventure Hero
-                if (row == playerRow && col == playerCol) {
-                    drawHero(canvas, left, top, cellSize)
-                }
-
-                // Bot - Red Enemy
-                if (row == botRow && col == botCol) {
-                    drawBot(canvas, left, top, cellSize)
-                }
-
-
-
             }
         }
+
+        drawHero(
+            canvas,
+            visualPlayerCol * cellSize,
+            topOffset + visualPlayerRow * cellSize,
+            cellSize
+        )
+
+        drawBot(
+            canvas,
+            visualBotCol * cellSize,
+            topOffset + visualBotRow * cellSize,
+            cellSize
+        )
     }
 
 
@@ -253,6 +257,9 @@ class MazeView(context: Context) : View(context) {
     }
 
     fun animateBotTo(row: Int, col: Int) {
+
+        startBotRow = visualBotRow
+        startBotCol = visualBotCol
         botAnimator?.cancel()
 
         botRow = row

@@ -123,9 +123,7 @@ class GameActivity : AppCompatActivity() {
         playerCol = newCol
         canMove = false
 
-        mazeView.playerRow = playerRow
-        mazeView.playerCol = playerCol
-        mazeView.invalidate()
+        mazeView.animatePlayerTo(playerRow, playerCol)
 
         if (playerRow == treasureRow && playerCol == treasureCol) {
             gameOver = true
@@ -175,9 +173,7 @@ class GameActivity : AppCompatActivity() {
             botCol = selectedMove.second
         }
 
-        mazeView.botRow = botRow
-        mazeView.botCol = botCol
-        mazeView.invalidate()
+        mazeView.animateBotTo(botRow, botCol)
 
         if (botRow == treasureRow && botCol == treasureCol) {
             gameOver = true
@@ -196,23 +192,28 @@ class GameActivity : AppCompatActivity() {
     }
 
     private fun updateMaze() {
-        val display = StringBuilder()
-
-        for (row in maze.indices) {
-            for (col in maze[row].indices) {
-                val symbol = when {
-                    row == playerRow && col == playerCol -> "🔵"
-                    row == botRow && col == botCol -> "🔴"
-                    row == treasureRow && col == treasureCol -> "🏆"
-                    maze[row][col] == 1 -> "🟦"
-                    else -> "⬜"
-                }
-                display.append(symbol).append(" ")
-            }
-            display.append("\n")
-        }
-
         txtPlayer.text = "Player"
         txtBot.text = "Bot"
     }
+
+//    private fun updateMaze() {
+//        val display = StringBuilder()
+//
+//        for (row in maze.indices) {
+//            for (col in maze[row].indices) {
+//                val symbol = when {
+//                    row == playerRow && col == playerCol -> "🔵"
+//                    row == botRow && col == botCol -> "🔴"
+//                    row == treasureRow && col == treasureCol -> "🏆"
+//                    maze[row][col] == 1 -> "🟦"
+//                    else -> "⬜"
+//                }
+//                display.append(symbol).append(" ")
+//            }
+//            display.append("\n")
+//        }
+//
+//        txtPlayer.text = "Player"
+//        txtBot.text = "Bot"
+//    }
 }
