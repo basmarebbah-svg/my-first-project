@@ -1,6 +1,7 @@
 package com.bas.rockandmaze
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -34,12 +35,20 @@ class GameActivity : AppCompatActivity() {
     private val treasureRow = 4
     private val treasureCol = 3
 
+    private lateinit var btnRestart: Button
+
     private var canMove = false
     private var gameOver = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_game)
+
+        btnRestart = findViewById(R.id.btnRestart)
+
+        btnRestart.setOnClickListener {
+            recreate()
+        }
 
         mazeView = MazeView(this)
 
@@ -128,6 +137,7 @@ class GameActivity : AppCompatActivity() {
         if (playerRow == treasureRow && playerCol == treasureCol) {
             gameOver = true
             txtResult.text = "You found the treasure! You win!"
+            btnRestart.visibility = View.VISIBLE
         } else {
             txtResult.text = "Your turn is finished. Play again!"
         }
@@ -178,6 +188,7 @@ class GameActivity : AppCompatActivity() {
         if (botRow == treasureRow && botCol == treasureCol) {
             gameOver = true
             txtResult.text = "Bot found the treasure! You lost!"
+            btnRestart.visibility = View.VISIBLE
         }
 
         updateMaze()

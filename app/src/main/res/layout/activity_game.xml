@@ -1,137 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:background="#172B3A"
-    android:padding="16dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="TREASURE MAZE"
-        android:textColor="#FFD166"
-        android:textSize="25sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="20dp"/>
-
-    <TextView
-        android:id="@+id/txtPlayer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="PLAYER 🔵"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"/>
-
-    <TextView
-        android:id="@+id/txtBot"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="BOT 🔴"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"
-        android:layout_marginBottom="15dp"/>
-
-    <FrameLayout
-        android:id="@+id/mazeContainer"
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:layout_margin="16dp"
-        android:background="#232332" />
-
-    <TextView
-        android:id="@+id/txtResult"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Choose your move!"
-        android:textColor="#FFD166"
-        android:textSize="18sp"
-        android:layout_marginTop="25dp"/>
-
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="CHOOSE YOUR MOVE"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginTop="20dp"/>
+    >
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginTop="12dp"
-        android:padding="19dp">
+        android:background="#172B3A"
+        android:padding="16dp">
 
-        <Button
-            android:id="@+id/btnRock"
-            android:layout_width="0dp"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="✊"/>
+            android:text="TREASURE MAZE"
+            android:textColor="#FFD166"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp"/>
 
-        <Button
-            android:id="@+id/btnPaper"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/txtPlayer"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="✋"/>
+            android:text="PLAYER 🔵"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"/>
 
-        <Button
-            android:id="@+id/btnScissors"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/txtBot"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="✌️"/>
+            android:text="BOT 🔴"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:layout_marginBottom="15dp"/>
 
+        <FrameLayout
+            android:id="@+id/mazeContainer"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_margin="16dp"
+            android:background="#232332" />
+
+        <TextView
+            android:id="@+id/txtResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose your move!"
+            android:textColor="#FFD166"
+            android:textSize="18sp"
+            android:layout_marginTop="25dp"/>
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CHOOSE YOUR MOVE"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="12dp"
+            android:padding="19dp">
+
+            <Button
+                android:id="@+id/btnRock"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✊"/>
+
+            <Button
+                android:id="@+id/btnPaper"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✋"/>
+
+            <Button
+                android:id="@+id/btnScissors"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="✌️"/>
+
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtMovement"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose your direction"
+            android:textSize="18sp"
+            android:layout_marginTop="20dp" />
+
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="19dp">
+
+            <Button
+                android:id="@+id/btnUp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⬆️" />
+
+            <Button
+                android:id="@+id/btnLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⬅️" />
+
+            <Button
+                android:id="@+id/btnDown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⬇️" />
+
+            <Button
+                android:id="@+id/btnRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="➡️" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/btnRestart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Play Again"
+            android:visibility="gone"
+            android:layout_gravity="center"
+            android:layout_margin="12dp" />
 
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/txtMovement"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Choose your direction"
-        android:textSize="18sp"
-        android:layout_marginTop="20dp" />
 
-
-
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="19dp">
-
-        <Button
-            android:id="@+id/btnUp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="⬆️" />
-
-        <Button
-            android:id="@+id/btnLeft"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="⬅️" />
-
-        <Button
-            android:id="@+id/btnDown"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="⬇️" />
-
-        <Button
-            android:id="@+id/btnRight"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="➡️" />
-    </LinearLayout>
-
-
-</LinearLayout>
+</ScrollView>
