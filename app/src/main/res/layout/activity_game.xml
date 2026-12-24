@@ -24,6 +24,18 @@
             android:layout_marginBottom="20dp"/>
 
         <TextView
+            android:id="@+id/txtDifficulty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DIFFICULTY: MEDIUM"
+            android:textColor="#FFD166"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:background="#376B80"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp"/>
+
+        <TextView
             android:id="@+id/txtPlayer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

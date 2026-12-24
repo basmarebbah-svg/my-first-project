@@ -40,9 +40,18 @@ class GameActivity : AppCompatActivity() {
     private var canMove = false
     private var gameOver = false
 
+    private var difficulty = "MEDIUM"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_game)
+
+        val preferences = getSharedPreferences("GameSettings", MODE_PRIVATE)
+        difficulty = preferences.getString("difficulty", "MEDIUM") ?: "MEDIUM"
+
+        val txtDifficulty = findViewById<TextView>(R.id.txtDifficulty)
+
+        txtDifficulty.text = "DIFFICULTY: $difficulty"
 
         btnRestart = findViewById(R.id.btnRestart)
 
@@ -171,15 +180,30 @@ class GameActivity : AppCompatActivity() {
                         kotlin.math.abs(it.second - treasureCol)
             }
 
-            val selectedMove = if (
-                bestMove != null && (0..3).random() != 0
-            ) {
-                bestMove
-            } else {
-                validMoves.random()
+            val selectedMove = when (difficulty) {
+
+                "EASY" -> {
+                    validMoves.random()
+                }
+
+                "MEDIUM" -> {
+                    if (bestMove != null && (0..3).random() != 0) {
+                        bestMove
+                    } else {
+                        validMoves.random()
+                    }
+                }
+
+                "HARD" -> {
+                    findShortestPathMove() ?: bestMove ?: validMoves.random()
+                }
+
+                else -> {
+                    validMoves.random()
+                }
             }
 
-            botRow = selectedMove!!.first
+            botRow = selectedMove.first
             botCol = selectedMove.second
         }
 
@@ -194,6 +218,61 @@ class GameActivity : AppCompatActivity() {
         updateMaze()
     }
 
+    private fun findShortestPathMove(): Pair<Int, Int>? {
+
+        val start = Pair(botRow, botCol)
+        val target = Pair(treasureRow, treasureCol)
+
+        val directions = listOf(
+            Pair(-1, 0),
+            Pair(1, 0),
+            Pair(0, -1),
+            Pair(0, 1)
+        )
+
+        val queue = mutableListOf(start)
+        val visited = mutableSetOf(start)
+        val previous = mutableMapOf<Pair<Int, Int>, Pair<Int, Int>>()
+
+        while (queue.isNotEmpty()) {
+
+            val current = queue.removeAt(0)
+
+            if (current == target) {
+                break
+            }
+
+            for (direction in directions) {
+
+                val next = Pair(
+                    current.first + direction.first,
+                    current.second + direction.second
+                )
+
+                if (
+                    next.first in maze.indices &&
+                    next.second in maze[0].indices &&
+                    maze[next.first][next.second] == 0 &&
+                    next != Pair(playerRow, playerCol) &&
+                    next !in visited
+                ) {
+                    visited.add(next)
+                    previous[next] = current
+                    queue.add(next)
+                }
+            }
+        }
+
+        if (target !in visited) return null
+
+        var step = target
+
+        while (previous[step] != start) {
+            step = previous[step] ?: return null
+        }
+
+        return step
+    }
 
     private fun isValidMove(row: Int, col: Int): Boolean {
         return row in maze.indices &&

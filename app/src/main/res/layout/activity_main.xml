@@ -5,49 +5,79 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="#172B3A"
-    android:padding="24dp">
+    android:background="@drawable/main_menu_bg"
+    android:padding="20dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="🏰"
-        android:textSize="65sp"/>
+        android:text="⚔️  🏰  💎"
+        android:textSize="34sp"
+        android:layout_marginBottom="12dp"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="ROCK &amp; MAZE"
         android:textColor="#FFD166"
-        android:textSize="32sp"
-        android:textStyle="bold"/>
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:gravity="center"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="TREASURE HUNT"
         android:textColor="#FFFFFF"
-        android:textSize="18sp"/>
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="5dp"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter the maze. Defeat your rival. Find the treasure!"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="25dp"/>
 
     <Button
         android:id="@+id/btnPlay"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:text="PLAY"/>
+        android:layout_height="55dp"
+        android:text="▶ PLAY"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#172B3A"
+        android:backgroundTint="#FFD166"/>
 
     <Button
         android:id="@+id/btnHowToPlay"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="HOW TO PLAY"/>
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp"
+        android:text="HOW TO PLAY"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#376B80"/>
 
     <Button
         android:id="@+id/btnSettings"
         android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="8dp"
+        android:text="⚙ SETTINGS"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#376B80"/>
+
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="SETTINGS"/>
+        android:text="★ YOUR ADVENTURE STARTS HERE ★"
+        android:textColor="#FFD166"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:layout_marginTop="22dp"/>
 
 </LinearLayout>
